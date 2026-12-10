@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="light-modern">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Calmer Type is a calm, customizable space to practice typing and find your flow.">
+    <meta name="theme-color" content="#fffdf9">
+    <title>Calmer Type — Find your flow</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="engine.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Calmer Type home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 19.5c4.2-6 7.3 6 11.5 0s7.3 6 11.5 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M5 12.5c4.2-6 7.3 6 11.5 0s7.3 6 11.5 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".48"/>
+            </svg>
+          </span>
+          <span class="brand-name">Calmer <span>Type</span></span>
+        </a>
+        <p class="topbar-note">A little space to find your rhythm.</p>
+        <button id="settingsButton" class="icon-button settings-button" type="button" aria-expanded="false" aria-controls="settingsPanel" aria-label="Open settings">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="m19.4 13.5 1.1.8-1.1 1.9-1.3-.5a7.6 7.6 0 0 1-1.5.9l-.2 1.4h-2.2l-.3-1.4a7.3 7.3 0 0 1-1.7 0l-.8 1.2-1.9-1.1.5-1.3a7.6 7.6 0 0 1-.9-1.5l-1.4-.2v-2.2l1.4-.3a7.3 7.3 0 0 1 0-1.7l-1.2-.8 1.1-1.9 1.3.5a7.6 7.6 0 0 1 1.5-.9l.2-1.4h2.2l.3 1.4a7.3 7.3 0 0 1 1.7 0l.8-1.2 1.9 1.1-.5 1.3a7.6 7.6 0 0 1 .9 1.5l1.4.2v2.2l-1.4.3a7.3 7.3 0 0 1 0 1.7Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" transform="translate(-1 -1)"/>
+          </svg>
+        </button>
+      </header>
+
+      <section id="settingsPanel" class="settings-panel" aria-label="Settings" hidden>
+        <div class="settings-intro">
+          <div>
+            <p class="overline">MAKE YOURSELF AT HOME</p>
+            <h2>Your space, your pace.</h2>
+          </div>
+          <p>Changes are saved on this device.</p>
+        </div>
+        <div class="settings-tabs" role="tablist" aria-label="Settings categories">
+          <button id="appearanceTab" class="settings-tab active" type="button" role="tab" aria-selected="true" aria-controls="appearanceSettings">Appearance</button>
+          <button id="keybindsTab" class="settings-tab" type="button" role="tab" aria-selected="false" aria-controls="keybindSettings">Keybinds</button>
+        </div>
+        <div id="appearanceSettings" class="settings-content" role="tabpanel" aria-labelledby="appearanceTab">
+          <div class="settings-fields">
+            <label class="field">
+              <span>Typing language</span>
+              <select id="languageSelect">
+                <option value="en">English</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="ja">日本語 · Japanese</option>
+                <option value="zh">中文 · Chinese</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Color theme</span>
+              <select id="themeSelect">
+                <option value="light-modern">Light Modern</option>
+                <option value="black-modern">Black Modern</option>
+                <option value="blue-water">Blue Water</option>
+                <option value="pinky-promise">Pinky Promise</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="keybindSettings" class="settings-content" role="tabpanel" aria-labelledby="keybindsTab" hidden>
+          <div class="keybind-action">
+            <div class="keybind-copy">
+              <strong>Another round</strong>
+              <span>Shortcut works during any test mode. Use a non-typing key to avoid interrupting a run.</span>
+            </div>
+            <button id="restartHotkeyButton" class="keybind-trigger" type="button" aria-label="Change another round shortcut">Tab</button>
+          </div>
+          <div class="keybind-mapping-heading">
+            <div>
+              <strong>Keyboard key mapping</strong>
+              <span>Click a label, then press the physical key for it. Defaults follow QWERTY.</span>
+            </div>
+            <button id="resetKeyboardBindings" class="quiet-button" type="button">Reset</button>
+          </div>
+          <div id="keyboardBindings" class="keybind-grid" aria-label="Letter key mappings"></div>
+          <p id="keybindHint" class="keybind-hint" aria-live="polite">Mappings change the on-screen keyboard labels; your system still handles typed characters and language input.</p>
+        </div>
+      </section>
+
+      <main>
+        <section class="welcome">
+          <p class="welcome-kicker"><span class="status-dot"></span> YOUR MOMENT OF CALM</p>
+          <h1>Find your <span>flow.</span></h1>
+          <p class="welcome-copy">Settle in, take a breath, and let the words find their way.</p>
+        </section>
+
+        <section class="test-panel" aria-label="Typing test">
+          <div class="test-toolbar">
+            <label class="field compact-field">
+              <span>TEXT</span>
+              <select id="textTypeSelect" aria-label="Text type">
+                <option value="sentences">Sentences</option>
+                <option value="random">Random words</option>
+                <option value="quotes">Quotes</option>
+              </select>
+            </label>
+            <label class="field compact-field">
+              <span>SESSION</span>
+              <select id="testModeSelect" aria-label="Test format">
+                <option value="timed">Timed</option>
+                <option value="words">Word count</option>
+                <option value="endless">Endless</option>
+              </select>
+            </label>
+            <label class="field compact-field">
+              <span>LENGTH</span>
+              <select id="lengthSelect" aria-label="Test length"></select>
+            </label>
+            <div class="toolbar-actions">
+              <button id="restartButton" class="icon-button" type="button" aria-label="Restart test" title="New test">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 7v5h-5M4.8 10a7.5 7.5 0 0 1 12.8-3L20 12M4 17v-5h5m10.2 2a7.5 7.5 0 0 1-12.8 3L4 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <fieldset class="versions-fieldset">
+            <legend>VERSIONS</legend>
+            <label class="version-option"><input id="versionText" type="checkbox" checked><span>Text</span></label>
+            <label class="version-option"><input id="versionSymbols" type="checkbox"><span>Symbols</span></label>
+            <label class="version-option"><input id="versionNumber" type="checkbox"><span>Number</span></label>
+          </fieldset>
+          <p id="versionHint" class="versions-hint" aria-live="polite">Choose text, symbols, and/or numbers for your test.</p>
+
+          <div class="live-stats">
+            <div class="live-stat"><span class="stat-label">WPM</span><strong id="liveWpm">0</strong></div>
+            <div class="live-stat"><span class="stat-label">ACCURACY</span><strong id="liveAccuracy">100<span class="unit">%</span></strong></div>
+            <div class="live-stat"><span class="stat-label" id="timeLabel">TIME LEFT</span><strong id="liveTime">00:30</strong></div>
+          </div>
+
+          <div class="prompt-card" id="promptCard">
+            <div class="prompt-meta">
+              <span id="promptStatus"><span class="status-dot"></span> Ready when you are</span>
+              <span id="progressLabel">0 / 0</span>
+            </div>
+            <div class="prompt-entry" id="promptEntry">
+              <div id="prompt" class="prompt" aria-label="Text to type"></div>
+              <textarea id="typingInput" class="typing-capture" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the highlighted text" aria-describedby="typingHint"></textarea>
+            </div>
+          </div>
+
+          <div class="prompt-footer">
+            <span id="typingHint">Click the text to begin. Press <kbd>Tab</kbd> for another round.</span>
+            <button id="finishButton" class="text-button" type="button" disabled>Finish session <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="keyboard-wrap">
+            <div class="keyboard-scroll">
+              <div id="keyboard" class="keyboard" aria-hidden="true"></div>
+            </div>
+            <p class="keyboard-caption"><span class="keyboard-indicator"></span> Your whole keyboard, in a little glow.</p>
+          </div>
+        </section>
+
+        <section id="resultsPanel" class="results-panel" aria-labelledby="resultsTitle" hidden>
+          <div class="results-heading">
+            <div>
+              <p class="overline">A MOMENT WELL SPENT</p>
+              <h2 id="resultsTitle">Your rhythm, at a glance.</h2>
+            </div>
+            <button id="tryAgainButton" class="primary-button" type="button">Another round <span aria-hidden="true">↗</span></button>
+          </div>
+          <div class="result-grid">
+            <div class="result-card result-highlight"><span>Typing speed</span><strong id="resultWpm">0</strong><small>words per minute</small></div>
+            <div class="result-card"><span>Accuracy</span><strong id="resultAccuracy">0%</strong><small id="resultCorrect">0 correct characters</small></div>
+            <div class="result-card"><span>Time practiced</span><strong id="resultTime">0:00</strong><small>one step at a time</small></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-heading"><div><span class="chart-eyebrow">YOUR SESSION</span><h3>A gentle climb.</h3></div><span class="chart-legend"><i></i> WPM</span></div>
+            <div id="performanceChart" class="performance-chart" role="img" aria-label="Typing speed over time"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span>Made for the joy of getting into a rhythm.</span>
+        <span>Calmer Type <span aria-hidden="true">·</span> Take it at your own pace.</span>
+      </footer>
+    </div>
+  </body>
+</html>

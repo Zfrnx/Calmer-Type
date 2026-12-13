@@ -6,7 +6,7 @@
 
 ### Download and start
 
-1. Open the [v0.0.1-alpha release](https://github.com/Zfrnx/Calmer-Type/releases/tag/v0.0.1-alpha) and download **Calmer-Type-v0.0.1-alpha.zip** from the Assets section. Choose the ZIP asset, not GitHub's automatically generated source-code archives.
+1. Open the [Releases page](https://github.com/Zfrnx/Calmer-Type/releases) and download **Calmer-Type-v0.0.1-alpha.zip** from the Assets section. Choose the ZIP asset, not GitHub's automatically generated source-code archives.
 2. Extract the ZIP to a folder. Keep the included files together.
 3. Open `index.html` in a modern browser (Chrome, Firefox, Edge, or Safari). No installation, build step, or internet connection is needed.
 4. Click the prompt and start typing. Use the controls above it to choose the text, session format, and length. Open the gear button to change language, theme, and keyboard settings.

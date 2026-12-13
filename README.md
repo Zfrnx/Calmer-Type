@@ -9,6 +9,7 @@ No installation, package manager, build step, or network connection is required.
 ## Features
 
 - Sentence, random word, and original quote-style practice in English, Bahasa Indonesia, Japanese, and Chinese.
+- Expanded word and sentence prompts use shuffled cycles to avoid repeats until each available set has been used.
 - Timed, word/character-count, and endless sessions, with live WPM, accuracy, progress, and elapsed time.
 - Type directly over the highlighted prompt; choose Text, Symbols, Number, or any combination.
 - Unicode grapheme matching and IME composition support for Japanese and Chinese.

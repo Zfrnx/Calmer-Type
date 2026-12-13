@@ -40,6 +40,25 @@
     assert(text.split(/\s+/).length === 10, "expected exactly ten words");
   });
 
+  check("shuffles words without repeats until the vocabulary cycles", function () {
+    const words = engine.generateText("en", "random", 300).split(/\s+/);
+    assert(new Set(words.slice(0, 50)).size === 50, "the expanded vocabulary should provide at least fifty distinct words");
+    for (let index = 1; index < words.length; index += 1) {
+      assert(words[index] !== words[index - 1], "neighboring words should not repeat, including across vocabulary cycles");
+    }
+  });
+
+  check("cycles through varied sentences without adjacent repeats in every language", function () {
+    ["en", "id", "ja", "zh"].forEach(function (language) {
+      const text = engine.generateText(language, "sentences", 600);
+      const sentences = text.match(/[^.!?。！？]+[.!?。！？]/g) || [];
+      assert(sentences.length > 20, language + " should generate enough sentences to cross a selection cycle");
+      for (let index = 1; index < sentences.length; index += 1) {
+        assert(sentences[index] !== sentences[index - 1], language + " repeated a neighboring sentence");
+      }
+    });
+  });
+
   check("adds only the selected symbol and number versions", function () {
     const numbers = engine.generateText("en", "random", 12, { text: false, number: true });
     const symbols = engine.generateText("en", "random", 12, { text: false, symbols: true });

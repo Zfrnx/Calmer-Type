@@ -2,9 +2,20 @@
 
 **A calm, customizable typing practice space.** Settle in with locally generated sentences, words, and original quote-style prompts, then see your speed, accuracy, and session rhythm.
 
-## Run it
+## Usage / How to
 
-No installation, package manager, build step, or network connection is required. Open `index.html` in a modern browser.
+### Download and start
+
+1. Open the [v0.0.1-alpha release](https://github.com/Zfrnx/Calmer-Type/releases/tag/v0.0.1-alpha) and download **Calmer-Type-v0.0.1-alpha.zip** from the Assets section. Choose the ZIP asset, not GitHub's automatically generated source-code archives.
+2. Extract the ZIP to a folder. Keep the included files together.
+3. Open `index.html` in a modern browser (Chrome, Firefox, Edge, or Safari). No installation, build step, or internet connection is needed.
+4. Click the prompt and start typing. Use the controls above it to choose the text, session format, and length. Open the gear button to change language, theme, and keyboard settings.
+
+Your preferences are saved in that browser on that device. The app runs locally; typing content and session data are not sent to a server.
+
+### Optional: run the checks
+
+Open `tests.html` in a browser to run the dependency-free typing-engine checks.
 
 ## Features
 
@@ -19,10 +30,6 @@ No installation, package manager, build step, or network connection is required.
 - Five characters count as one word for WPM, consistently across supported scripts.
 
 Typing content is bundled in the app and generated on-device. Nothing is sent to a server. Quotes and sample prompts are original to this project.
-
-## Test the typing engine
-
-Open `tests.html` in a browser. The page runs dependency-free checks for generated content, multilingual text, scoring, Unicode normalization, and text extension.
 
 ## Publish with GitHub Pages
 
